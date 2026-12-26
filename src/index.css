@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --color-greige-light: #eae6df;
+  --color-sage-light: #dce5dc;
+}
+
+html {
+  scroll-behavior: smooth;
+  color: #1b241e;
+  font-family: var(--font-sans);
+  background-color: #eae6df;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
