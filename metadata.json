@@ -1,6 +1,6 @@
 {
-  "name": "200 Receitas na Air Fryer",
-  "description": "Página de vendas focada em conversão com múltiplas dobras e order bump inteligente.",
+  "name": "Café da Manhã em 10 Minutos | 200 receitas fáceis",
+  "description": "200 receitas de café da manhã proteicas, baratas e prontas em até 10 minutos.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

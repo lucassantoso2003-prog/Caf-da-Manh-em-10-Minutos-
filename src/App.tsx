@@ -13,7 +13,7 @@ export default function App() {
   const [activeModal, setActiveModal] = useState<LegalModalType>(null);
 
   return (
-    <div className="min-h-screen bg-greige-light text-[#1B241E] font-sans selection:bg-amber-500/30 selection:text-amber-950">
+    <div className="min-h-screen bg-[#FFF8EC] text-[#3B2314] font-sans selection:bg-[#FFB020]/30 selection:text-[#3B2314]">
       <TopBar />
       <HeroSection />
       <InsideProductSection />

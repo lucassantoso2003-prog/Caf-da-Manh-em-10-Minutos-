@@ -3,15 +3,13 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-display: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
-  --color-greige-light: #eae6df;
-  --color-sage-light: #dce5dc;
 }
 
 html {
   scroll-behavior: smooth;
-  color: #1b241e;
+  color: #3b2314;
   font-family: var(--font-sans);
-  background-color: #eae6df;
+  background-color: #fff8ec;
 }
 
 .hide-scrollbar::-webkit-scrollbar {

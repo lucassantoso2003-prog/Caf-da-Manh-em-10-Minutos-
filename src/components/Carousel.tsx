@@ -23,7 +23,7 @@ export function Carousel({
   items,
   aspectClass = 'aspect-[4/5]',
   cardWidthClass = 'w-[260px] sm:w-[300px] md:w-[330px]',
-  frameSurfaceClass = 'bg-[#F4F7F4]',
+  frameSurfaceClass = 'bg-[#FFFFFF]',
   imageFitClass = 'object-cover',
   showArrows = true,
   autoPlayMs = 3400,
@@ -101,7 +101,7 @@ export function Carousel({
           type="button"
           aria-label="Moldura anterior"
           onClick={() => scrollToIndex(activeIndex - 1)}
-          className="absolute left-1 sm:left-2 md:-left-5 top-[45%] -translate-y-1/2 z-20 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-white/90 hover:bg-amber-500 text-[#1B241E] hover:text-zinc-950 border border-[#1B241E]/15 shadow-lg backdrop-blur-md transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-600"
+          className="absolute left-1 sm:left-2 md:-left-5 top-[45%] -translate-y-1/2 z-20 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-[#FFFFFF]/95 hover:bg-[#C2410C] text-[#C2410C] hover:text-[#FFF6E5] border border-[#EBD9BC] shadow-lg backdrop-blur-md transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C2410C]"
         >
           <ChevronLeft className="w-6 h-6" />
         </button>
@@ -118,8 +118,8 @@ export function Carousel({
             onClick={() => scrollToIndex(index)}
             className={`group/card snap-center shrink-0 ${cardWidthClass} ${aspectClass} ${frameSurfaceClass} rounded-3xl relative overflow-hidden cursor-pointer transition-all duration-300 flex items-center justify-center ${
               index === activeIndex
-                ? 'border-2 border-amber-600/75 shadow-xl shadow-black/15 scale-[1.02]'
-                : 'border border-[#1B241E]/12 shadow-md shadow-black/8 opacity-85 hover:opacity-100 hover:border-[#1B241E]/30'
+                ? 'border-2 border-[#C2410C] shadow-xl shadow-[#3B2314]/15 scale-[1.02]'
+                : 'border border-[#EBD9BC] shadow-md shadow-[#3B2314]/8 opacity-85 hover:opacity-100 hover:border-[#C2410C]/50'
             }`}
           >
             {item.imageUrl ? (
@@ -132,7 +132,7 @@ export function Carousel({
               />
             ) : (
               ratioLabel && (
-                <span className="text-[#526055] font-semibold text-sm sm:text-base tracking-wider tabular-nums select-none">
+                <span className="text-[#6B4F3A] font-semibold text-sm sm:text-base tracking-wider tabular-nums select-none">
                   {ratioLabel}
                 </span>
               )
@@ -146,7 +146,7 @@ export function Carousel({
           type="button"
           aria-label="Próxima moldura"
           onClick={() => scrollToIndex(activeIndex + 1)}
-          className="absolute right-1 sm:right-2 md:-right-5 top-[45%] -translate-y-1/2 z-20 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-white/90 hover:bg-amber-500 text-[#1B241E] hover:text-zinc-950 border border-[#1B241E]/15 shadow-lg backdrop-blur-md transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-600"
+          className="absolute right-1 sm:right-2 md:-right-5 top-[45%] -translate-y-1/2 z-20 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-[#FFFFFF]/95 hover:bg-[#C2410C] text-[#C2410C] hover:text-[#FFF6E5] border border-[#EBD9BC] shadow-lg backdrop-blur-md transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C2410C]"
         >
           <ChevronRight className="w-6 h-6" />
         </button>
@@ -162,7 +162,7 @@ export function Carousel({
               aria-label={`Ir para ${item.label}`}
               onClick={() => scrollToIndex(index)}
               className={`h-2.5 rounded-full transition-all duration-200 cursor-pointer ${
-                isActive ? 'w-8 bg-amber-600' : 'w-2.5 bg-[#1B241E]/20 hover:bg-[#1B241E]/40'
+                isActive ? 'w-8 bg-[#C2410C]' : 'w-2.5 bg-[#3B2314]/20 hover:bg-[#C2410C]/50'
               }`}
             />
           );
