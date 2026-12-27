@@ -12,6 +12,11 @@ html {
   background-color: #fff8ec;
 }
 
+.font-display {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
