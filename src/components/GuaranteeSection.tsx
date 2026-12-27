@@ -1,5 +1,3 @@
-import garantiaSeal from '../assets/images/selo_garantia_cafe.webp';
-
 export function GuaranteeSection() {
   return (
     <section className="bg-[#FFF8EC] py-16 px-4 md:py-24 border-b border-[#EBD9BC]">
@@ -7,8 +5,10 @@ export function GuaranteeSection() {
         <div className="relative mb-8 group">
           <div className="w-44 h-44 md:w-52 md:h-52 rounded-full bg-[#FFF8EC] border-2 border-[#FFB020] shadow-xl shadow-[#3B2314]/10 relative overflow-hidden flex flex-col items-center justify-center p-1">
             <img
-              src={garantiaSeal}
+              src="https://i.imgur.com/eyFNhn1.jpeg"
               alt="Selo Garantia de 7 Dias"
+              loading="lazy"
+              referrerPolicy="no-referrer"
               className="w-full h-full object-contain rounded-full transition-transform duration-300 group-hover:scale-105"
             />
           </div>

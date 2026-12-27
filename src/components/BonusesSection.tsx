@@ -5,6 +5,7 @@ interface BonusItem {
   tag: string;
   title: string;
   subtitle: string;
+  imageUrl: string;
 }
 
 const BONUSES: BonusItem[] = [
@@ -13,30 +14,35 @@ const BONUSES: BonusItem[] = [
     tag: 'Bônus 01',
     title: 'Mercado Inteligente',
     subtitle: 'Listas de compras semanais para levar só o que você vai usar e evitar desperdício.',
+    imageUrl: 'https://i.imgur.com/LO8hcym.jpeg',
   },
   {
     id: 'bonus-2',
     tag: 'Bônus 02',
     title: 'Congelou, Tá Pronto',
     subtitle: '101 cafés da manhã para preparar com antecedência e só aquecer na correria.',
+    imageUrl: 'https://i.imgur.com/HJOigmT.jpeg',
   },
   {
     id: 'bonus-3',
     tag: 'Bônus 03',
     title: 'Doce Sem Culpa',
     subtitle: '90 sobremesas sem açúcar adicionado para quando bater aquela vontade.',
+    imageUrl: 'https://i.imgur.com/nZDExgv.jpeg',
   },
   {
     id: 'bonus-4',
     tag: 'Bônus 04',
     title: 'Manhã Low Carb',
     subtitle: '60 cafés da manhã com menos carboidrato e muito sabor.',
+    imageUrl: 'https://i.imgur.com/bz0BoeV.jpeg',
   },
   {
     id: 'bonus-5',
     tag: 'Bônus 05',
     title: 'Café de Quem Treina',
     subtitle: 'Ideias com mais proteína para antes ou depois do treino.',
+    imageUrl: 'https://i.imgur.com/GI8vz3a.jpeg',
   },
 ];
 
@@ -72,12 +78,18 @@ export function BonusesSection() {
 
                 <div
                   className={`aspect-square w-full ${
-                    isLastFullWidth ? 'sm:max-w-[260px] sm:mx-auto' : ''
+                    isLastFullWidth ? 'max-w-[600px] mx-auto' : ''
                   } rounded-2xl bg-[#FFF8EC] border border-[#EBD9BC] group-hover:border-[#C2410C]/45 relative overflow-hidden mb-4 transition-colors flex flex-col items-center justify-center`}
                 >
-                  <span className="text-[#6B4F3A] font-semibold text-sm tracking-wider tabular-nums select-none">
-                    1:1
-                  </span>
+                  <img
+                    src={bonus.imageUrl}
+                    alt={bonus.title}
+                    width={600}
+                    height={600}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
                 </div>
 
                 <div className="flex-1 flex flex-col justify-center text-center mb-4">

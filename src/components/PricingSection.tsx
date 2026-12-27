@@ -3,6 +3,17 @@ import { useEffect, useRef, useState } from 'react';
 
 type MockupKey = 'basic-mockup' | 'super-mockup' | 'popup-mockup';
 
+const MOCKUP_IMAGES: Partial<Record<MockupKey, { src: string; alt: string }>> = {
+  'basic-mockup': {
+    src: 'https://i.imgur.com/1Pxw8w9.jpeg',
+    alt: 'Oferta Básica',
+  },
+  'super-mockup': {
+    src: 'https://i.imgur.com/E7kEC2y.jpeg',
+    alt: 'Super Oferta',
+  },
+};
+
 function trackEvent(eventName: string, params?: Record<string, string | number>) {
   if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
     if (params) {
@@ -51,13 +62,26 @@ export function PricingSection() {
     containerClass = 'w-full aspect-[16/9] rounded-2xl bg-[#FFF8EC] border border-[#EBD9BC] relative overflow-hidden mb-6 flex flex-col items-center justify-center group',
   ) => {
     const className = containerClass.replace('cursor-pointer', '');
+    const image = MOCKUP_IMAGES[key];
     const labelClass =
       key === 'super-mockup'
         ? 'text-[#FFF6E5]/70 font-semibold text-sm tracking-wider tabular-nums select-none'
         : 'text-[#6B4F3A] font-semibold text-sm tracking-wider tabular-nums select-none';
     return (
       <div className={className}>
-        <span className={labelClass}>16:9</span>
+        {image ? (
+          <img
+            src={image.src}
+            alt={image.alt}
+            width={800}
+            height={450}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <span className={labelClass}>16:9</span>
+        )}
       </div>
     );
   };
