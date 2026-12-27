@@ -5,7 +5,7 @@ export function HeroSection() {
         <h1 className="font-display text-[1.9rem] sm:text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold text-[#3B2314] mb-6 tracking-tight leading-[1.15] text-balance">
           <span className="text-[#C2410C]">Café da manhã pronto</span> em até 10 minutos,{' '}
           <span className="text-[#C2410C] underline decoration-[#C2410C]/75 decoration-[3px] underline-offset-[6px]">
-            gostoso, proteico e barato
+            gostoso, prático e barato
           </span>
         </h1>
         <p className="text-lg md:text-xl text-[#6B4F3A] mb-10 max-w-2xl mx-auto leading-relaxed text-balance">
