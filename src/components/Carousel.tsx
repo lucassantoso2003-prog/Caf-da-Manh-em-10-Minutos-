@@ -17,6 +17,8 @@ interface CarouselProps {
   showArrows?: boolean;
   autoPlayMs?: number;
   ratioLabel?: string;
+  imageWidth?: number;
+  imageHeight?: number;
 }
 
 export function Carousel({
@@ -28,6 +30,8 @@ export function Carousel({
   showArrows = true,
   autoPlayMs = 3400,
   ratioLabel,
+  imageWidth,
+  imageHeight,
 }: CarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -126,6 +130,9 @@ export function Carousel({
               <img
                 src={item.imageUrl}
                 alt={item.label}
+                width={imageWidth}
+                height={imageHeight}
+                loading="lazy"
                 referrerPolicy="no-referrer"
                 draggable={false}
                 className={`w-full h-full ${imageFitClass} transition-transform duration-300 group-hover/card:scale-[1.03]`}
