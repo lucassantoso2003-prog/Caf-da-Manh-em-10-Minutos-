@@ -1,3 +1,5 @@
+import type { DetailedHTMLProps, HTMLAttributes } from 'react';
+
 declare global {
   interface Window {
     fbq?: (
@@ -6,6 +8,14 @@ declare global {
       params?: Record<string, string | number>,
     ) => void;
     _plt?: number;
+  }
+}
+
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements {
+      'vturb-smartplayer': DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement>;
+    }
   }
 }
 
