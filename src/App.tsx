@@ -6,6 +6,7 @@ import { GuaranteeSection } from './components/GuaranteeSection';
 import { HeroSection } from './components/HeroSection';
 import { InsideProductSection } from './components/InsideProductSection';
 import { PricingSection } from './components/PricingSection';
+import { ProvasSociaisSection } from './components/ProvasSociaisSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { TopBar } from './components/TopBar';
 
@@ -18,6 +19,7 @@ export default function App() {
       <HeroSection />
       <InsideProductSection />
       <BonusesSection />
+      <ProvasSociaisSection />
       <TestimonialsSection />
       <PricingSection />
       <GuaranteeSection />
