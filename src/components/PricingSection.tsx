@@ -1,6 +1,10 @@
 import { Check, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
+const CHECKOUT_BASIC_URL = 'https://app.zuptos.com.br/checkout/f0d077133bdca57b';
+const CHECKOUT_SUPER_URL = 'https://app.zuptos.com.br/checkout/3e8cfd8e8f10d1a0';
+const CHECKOUT_POPUP_URL = 'https://app.zuptos.com.br/checkout/60e7fb0e66728cf7';
+
 type MockupKey = 'basic-mockup' | 'super-mockup' | 'popup-mockup';
 
 const MOCKUP_IMAGES: Partial<Record<MockupKey, { src: string; alt: string }>> = {
@@ -11,6 +15,10 @@ const MOCKUP_IMAGES: Partial<Record<MockupKey, { src: string; alt: string }>> = 
   'super-mockup': {
     src: 'https://i.imgur.com/E7kEC2y.jpeg',
     alt: 'Super Oferta',
+  },
+  'popup-mockup': {
+    src: 'https://i.imgur.com/E7kEC2y.jpeg',
+    alt: 'Super Oferta por apenas R$ 13,90',
   },
 };
 
@@ -26,7 +34,7 @@ function trackEvent(eventName: string, params?: Record<string, string | number>)
 
 export function PricingSection() {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
-  const superCtaRef = useRef<HTMLButtonElement>(null);
+  const superCtaRef = useRef<HTMLAnchorElement>(null);
   const hasTrackedViewContent = useRef(false);
 
   useEffect(() => {
@@ -200,9 +208,11 @@ export function PricingSection() {
                 <span>Bônus 5: Café de Quem Treina</span>
               </li>
             </ul>
-            <button
+            <a
               ref={superCtaRef}
-              type="button"
+              href={CHECKOUT_SUPER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() =>
                 trackEvent('AddToCart', {
                   content_name: 'Super Oferta',
@@ -214,7 +224,7 @@ export function PricingSection() {
               className="w-full bg-[#FFB020] hover:bg-[#F59E0B] text-[#3B2314] font-bold text-base sm:text-lg py-3 sm:py-4 rounded-2xl transition-colors shadow-lg shadow-[#FFB020]/20 cursor-pointer whitespace-nowrap text-center block"
             >
               Quero a Super Oferta
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -282,8 +292,10 @@ export function PricingSection() {
             </div>
 
             <div className="space-y-1 sm:space-y-1.5">
-              <button
-                type="button"
+              <a
+                href={CHECKOUT_POPUP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => {
                   trackEvent('AddToCart', {
                     content_name: 'Super Oferta Especial (Pop-up)',
@@ -296,9 +308,11 @@ export function PricingSection() {
                 className="w-full bg-[#FFB020] hover:bg-[#F59E0B] text-[#3B2314] font-bold text-sm sm:text-base py-2.5 sm:py-3.5 px-3 sm:px-4 rounded-xl transition-all duration-200 shadow-xl shadow-[#FFB020]/20 hover:-translate-y-0.5 cursor-pointer text-center block leading-tight"
               >
                 SIM! Quero a Super Oferta por R$ 13,90
-              </button>
-              <button
-                type="button"
+              </a>
+              <a
+                href={CHECKOUT_BASIC_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => {
                   trackEvent('AddToCart', {
                     content_name: 'Oferta Básica',
@@ -311,7 +325,7 @@ export function PricingSection() {
                 className="w-full bg-transparent hover:bg-[#F1E3CC]/60 text-[#6B4F3A] hover:text-[#3B2314] font-medium py-1 sm:py-1.5 px-3 rounded-lg transition-colors cursor-pointer text-[11px] sm:text-xs text-center block"
               >
                 Não, obrigado. Quero apenas as receitas por R$ 4,99
-              </button>
+              </a>
             </div>
           </div>
         </div>
