@@ -56,7 +56,7 @@ export function PricingSection() {
           }
         });
       },
-      { threshold: 0.25 },
+      { threshold: 0.01 },
     );
 
     observer.observe(target);
