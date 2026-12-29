@@ -1,35 +1,63 @@
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export interface ProvaSocialItem {
   src: string;
   alt: string;
+  width: number;
+  height: number;
 }
 
 /**
- * Adicione aqui os prints reais de clientes (de /prova-01.jpg até /prova-10.jpg,
- * salvos na pasta `public/`). Quando houver imagens na lista, apenas elas serão
- * exibidas (sem molduras vazias).
- *
- * Exemplo:
- * const provasSociais: ProvaSocialItem[] = [
- *   { src: '/prova-01.jpg', alt: 'Mensagem de cliente 01' },
- *   { src: '/prova-02.jpg', alt: 'Mensagem de cliente 02' },
- *   // ... até /prova-10.jpg
- * ];
+ * Adicione ou remova prints reais de clientes (até 10 imagens).
+ * Enquanto houver imagens na lista, apenas elas serão exibidas (sem molduras vazias).
  */
-const provasSociais: ProvaSocialItem[] = [];
+const provasSociais: ProvaSocialItem[] = [
+  {
+    src: 'https://i.imgur.com/4e5Rucb.jpeg',
+    alt: 'Mensagem de cliente 01',
+    width: 942,
+    height: 1670,
+  },
+  {
+    src: 'https://i.imgur.com/QtAMecJ.jpeg',
+    alt: 'Mensagem de cliente 02',
+    width: 942,
+    height: 1670,
+  },
+  {
+    src: 'https://i.imgur.com/LqL2Gcg.jpeg',
+    alt: 'Mensagem de cliente 03',
+    width: 942,
+    height: 1670,
+  },
+  {
+    src: 'https://i.imgur.com/mTQ7ynx.jpeg',
+    alt: 'Mensagem de cliente 04',
+    width: 942,
+    height: 1670,
+  },
+  {
+    src: 'https://i.imgur.com/FZOYrXc.jpeg',
+    alt: 'Mensagem de cliente 05',
+    width: 942,
+    height: 1670,
+  },
+  {
+    src: 'https://i.imgur.com/xe7Bnrn.jpeg',
+    alt: 'Mensagem de cliente 06',
+    width: 941,
+    height: 1670,
+  },
+];
 
-const PLACEHOLDER_ITEMS: ProvaSocialItem[] = Array.from({ length: 10 }, (_, index) => ({
-  src: '',
-  alt: `Prova social ${String(index + 1).padStart(2, '0')}`,
-}));
+const AUTO_PLAY_MS = 2200;
 
 export function ProvasSociaisSection() {
-  const realItems = provasSociais.slice(0, 10);
-  const items = realItems.length > 0 ? realItems : PLACEHOLDER_ITEMS;
+  const items = provasSociais.slice(0, 10);
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const [selectedItem, setSelectedItem] = useState<ProvaSocialItem | null>(null);
 
   const scrollToIndex = useCallback(
@@ -46,16 +74,49 @@ export function ProvasSociaisSection() {
 
       const trackRect = track.getBoundingClientRect();
       const cardRect = card.getBoundingClientRect();
-      const nextScrollLeft =
+      const centeredLeft =
         track.scrollLeft + (cardRect.left - trackRect.left) - (trackRect.width - cardRect.width) / 2;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
 
       track.scrollTo({
-        left: Math.max(0, nextScrollLeft),
+        left: Math.min(maxScroll, Math.max(0, centeredLeft)),
         behavior: 'smooth',
       });
     },
     [items.length],
   );
+
+  useEffect(() => {
+    if (isPaused || selectedItem || items.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => {
+        const track = trackRef.current;
+        const maxScroll = track ? Math.max(0, track.scrollWidth - track.clientWidth) : 0;
+        const atEnd = track ? track.scrollLeft >= maxScroll - 8 : false;
+        const next = atEnd || prev >= items.length - 1 ? 0 : prev + 1;
+
+        if (track) {
+          const card = track.children[next] as HTMLElement | undefined;
+          if (card) {
+            const trackRect = track.getBoundingClientRect();
+            const cardRect = card.getBoundingClientRect();
+            const centeredLeft =
+              track.scrollLeft +
+              (cardRect.left - trackRect.left) -
+              (trackRect.width - cardRect.width) / 2;
+            track.scrollTo({
+              left: next === 0 ? 0 : Math.min(maxScroll, Math.max(0, centeredLeft)),
+              behavior: 'smooth',
+            });
+          }
+        }
+
+        return next;
+      });
+    }, AUTO_PLAY_MS);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused, selectedItem, items.length]);
 
   useEffect(() => {
     if (!selectedItem) return;
@@ -67,6 +128,10 @@ export function ProvasSociaisSection() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedItem]);
+
+  if (items.length === 0) {
+    return null;
+  }
 
   const handleScroll = () => {
     const track = trackRef.current;
@@ -102,69 +167,48 @@ export function ProvasSociaisSection() {
           </p>
         </div>
 
-        <div className="relative select-none">
-          {items.length > 1 && (
-            <button
-              type="button"
-              aria-label="Print anterior"
-              onClick={() => scrollToIndex(activeIndex - 1)}
-              className="absolute left-1 sm:left-2 md:-left-5 top-[45%] -translate-y-1/2 z-20 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-[#FFFFFF]/95 hover:bg-[#C2410C] text-[#C2410C] hover:text-[#FFF6E5] border border-[#EBD9BC] shadow-lg backdrop-blur-md transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C2410C]"
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-          )}
-
+        <div
+          className="relative select-none"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => setIsPaused(false)}
+        >
           <div
             ref={trackRef}
             onScroll={handleScroll}
-            className={`flex items-center gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory hide-scrollbar py-6 px-4 sm:px-14 md:px-0 md:mx-14 ${
+            className={`flex items-center gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory hide-scrollbar py-6 px-4 sm:px-6 lg:px-0 ${
               items.length < 3 ? 'lg:justify-center' : ''
             }`}
           >
             {items.map((item, index) => (
               <button
-                key={`${item.src || item.alt}-${index}`}
+                key={`${item.src}-${index}`}
                 type="button"
-                aria-label={item.src ? `Ampliar ${item.alt}` : item.alt}
+                aria-label={`Ampliar ${item.alt}`}
                 onClick={() => {
                   setActiveIndex(index);
-                  if (item.src) {
-                    setSelectedItem(item);
-                  }
+                  setSelectedItem(item);
                 }}
-                className={`group/card snap-center lg:snap-start shrink-0 w-[82%] sm:w-[calc((100%-1rem)/2)] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] aspect-[4/5] bg-[#FFFFFF] rounded-3xl relative overflow-hidden cursor-pointer transition-all duration-300 flex items-center justify-center p-2 shadow-lg shadow-black/20 ${
+                className={`group/card snap-center lg:snap-start shrink-0 w-[82%] sm:w-[calc((100%-1rem)/2)] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] aspect-[942/1670] bg-[#FFFFFF] rounded-3xl relative overflow-hidden cursor-pointer transition-all duration-300 flex items-center justify-center shadow-lg shadow-black/20 ${
                   index === activeIndex
                     ? 'border-2 border-[#C2410C]'
                     : 'border border-[#EBD9BC] hover:border-[#C2410C]/70'
                 }`}
               >
-                {item.src ? (
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    loading="lazy"
-                    draggable={false}
-                    className="w-full h-full object-contain transition-transform duration-300 group-hover/card:scale-[1.02]"
-                  />
-                ) : (
-                  <span className="text-[#6B4F3A] font-semibold text-sm sm:text-base tracking-wider tabular-nums select-none">
-                    4:5
-                  </span>
-                )}
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  draggable={false}
+                  className="w-full h-full object-contain transition-transform duration-300 group-hover/card:scale-[1.02]"
+                />
               </button>
             ))}
           </div>
-
-          {items.length > 1 && (
-            <button
-              type="button"
-              aria-label="Próximo print"
-              onClick={() => scrollToIndex(activeIndex + 1)}
-              className="absolute right-1 sm:right-2 md:-right-5 top-[45%] -translate-y-1/2 z-20 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-[#FFFFFF]/95 hover:bg-[#C2410C] text-[#C2410C] hover:text-[#FFF6E5] border border-[#EBD9BC] shadow-lg backdrop-blur-md transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C2410C]"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </button>
-          )}
 
           {items.length > 1 && (
             <div className="flex items-center justify-center gap-2 mt-4 flex-wrap px-4">
@@ -172,7 +216,7 @@ export function ProvasSociaisSection() {
                 const isActive = index === activeIndex;
                 return (
                   <button
-                    key={`${item.src || item.alt}-dot-${index}`}
+                    key={`${item.src}-dot-${index}`}
                     type="button"
                     aria-label={`Ir para ${item.alt}`}
                     onClick={() => scrollToIndex(index)}
@@ -210,6 +254,9 @@ export function ProvasSociaisSection() {
             <img
               src={selectedItem.src}
               alt={selectedItem.alt}
+              width={selectedItem.width}
+              height={selectedItem.height}
+              referrerPolicy="no-referrer"
               className="max-w-full max-h-[82vh] w-auto h-auto object-contain rounded-2xl"
             />
           </div>
