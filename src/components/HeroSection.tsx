@@ -33,6 +33,21 @@ export function HeroSection() {
             <div className="vturb-player-placeholder relative w-full pt-[177.77777777777777%] z-0 bg-black" />
           </vturb-smartplayer>
         </div>
+        <div className="mt-8 max-w-[400px] mx-auto">
+          <a
+            href="#btn-super-oferta"
+            onClick={(event) => {
+              const target = document.getElementById('btn-super-oferta');
+              if (target) {
+                event.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+            }}
+            className="inline-block bg-[#FFB020] hover:bg-[#F59E0B] text-[#3B2314] font-bold text-base sm:text-lg py-3.5 px-10 rounded-2xl transition-all duration-200 shadow-lg shadow-[#FFB020]/25 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap text-center"
+          >
+            quero as receitas
+          </a>
+        </div>
       </div>
     </section>
   );

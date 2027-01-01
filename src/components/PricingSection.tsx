@@ -209,6 +209,7 @@ export function PricingSection() {
               </li>
             </ul>
             <a
+              id="btn-super-oferta"
               ref={superCtaRef}
               href={CHECKOUT_SUPER_URL}
               target="_blank"
